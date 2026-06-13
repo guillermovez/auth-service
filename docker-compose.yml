@@ -1,0 +1,30 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: auth-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: mysql
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  auth-service:
+    build: .
+    container_name: auth-service
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8081"
+    environment:
+      DB_USER: root
+      DB_PASS: mysql
+      JWT_SECRET: 2060f61b05846c956e142232a8f92521069c33defcd8de42946c29c876f188e9
+
+volumes:
+  postgres_data:
