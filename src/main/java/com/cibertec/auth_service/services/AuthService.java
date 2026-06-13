@@ -36,9 +36,6 @@ public class AuthService {
             .name(request.getName())
             .email(request.getEmail())
             .passwordHash(passwordEncoder.encode(request.getPassword()))
-            .number(request.getNumber())
-            .address(request.getAddress())
-            .telephone(request.getTelephone())
             .build();
 
         userRepository.save(user);

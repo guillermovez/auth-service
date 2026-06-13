@@ -34,14 +34,6 @@ public class User {
     
     private String passwordHash;
 
-    @Column(length = 20)
-    private String number;
-
-    private String address;
-
-    @Column(length = 50)
-    private String telephone;
-    
     @Builder.Default
     private boolean active = true;
 
