@@ -1,7 +1,6 @@
 package com.cibertec.auth_service.services;
 
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -36,9 +35,7 @@ public class AuthService {
         User user = User.builder()
             .name(request.getName())
             .email(request.getEmail())
-            .password(passwordEncoder.encode(request.getPassword()))
-            .type(request.getType())
-            .documentType(request.getDocumentType())
+            .passwordHash(passwordEncoder.encode(request.getPassword()))
             .number(request.getNumber())
             .address(request.getAddress())
             .telephone(request.getTelephone())
@@ -91,11 +88,6 @@ public class AuthService {
                 .id(user.getId())
                 .name(user.getName())
                 .email(user.getEmail())
-                .documentType(user.getDocumentType())
-                .type(user.getType())
-                .number(user.getNumber())
-                .address(user.getAddress())
-                .telephone(user.getTelephone())
                 .active(user.isActive())
                 .build();
     }

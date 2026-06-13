@@ -2,11 +2,7 @@ package com.cibertec.auth_service.entities;
 
 import java.time.LocalDateTime;
 
-import com.cibertec.auth_service.converter.DocumentTypeConverter;
-import com.cibertec.auth_service.converter.RoleConverter;
-
 import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -36,16 +32,7 @@ public class User {
     @Column(unique = true)
     private String email;
     
-    private String password;     
-
-    @Convert(converter = RoleConverter.class)
-    @Column(length = 50, nullable = false)
-    @Builder.Default
-    private Role type = Role.SELLER;
-
-    @Convert(converter = DocumentTypeConverter.class)
-    @Column(name = "identity_document_type_id", length = 1)
-    private DocumentType documentType; 
+    private String passwordHash;
 
     @Column(length = 20)
     private String number;
