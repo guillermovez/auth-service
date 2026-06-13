@@ -22,8 +22,9 @@ services:
     ports:
       - "8081:8081"
     environment:
+      DB_URL: postgres
       DB_USER: root
-      DB_PASS: mysql
+      DB_PASSWORD: postgres
       JWT_SECRET: 2060f61b05846c956e142232a8f92521069c33defcd8de42946c29c876f188e9
 
 volumes:
