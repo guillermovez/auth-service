@@ -16,8 +16,4 @@ public class RegisterRequest {
 
     @NotBlank(message = "La contraseña es obligatoria")
     private String password;
-
-    private String number;
-    private String address;
-    private String telephone;
 }
