@@ -1,8 +1,5 @@
 package com.cibertec.auth_service.dtos;
 
-import com.cibertec.auth_service.entities.DocumentType;
-import com.cibertec.auth_service.entities.Role;
-
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -19,10 +16,4 @@ public class RegisterRequest {
 
     @NotBlank(message = "La contraseña es obligatoria")
     private String password;
-
-    private Role type;
-    private DocumentType documentType;
-    private String number;
-    private String address;
-    private String telephone;
 }
